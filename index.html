@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Math For Kids — Learn & Play!</title>
+
+<!-- Playful Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Fredoka:wght@400..700&family=Comic+Neue:wght@400;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Shared line-icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="icon-play" viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,5 5,12 12,19"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21,3 21,9 15,9"/></symbol>
+    <symbol id="icon-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1v.2h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><polyline points="4,12 9,17 20,6"/></symbol>
+    <symbol id="icon-skip" viewBox="0 0 24 24"><polygon points="5,4 15,12 5,20"/><line x1="19" y1="4" x2="19" y2="20"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7"/><path d="M5 9v11a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9"/></symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24"><polygon points="4,9 8,9 13,4 13,20 8,15 4,15"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="icon-volume-mute" viewBox="0 0 24 24"><polygon points="4,9 8,9 13,4 13,20 8,15 4,15"/><line x1="17" y1="9" x2="23" y2="15"/><line x1="23" y1="9" x2="17" y2="15"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 16,14"/></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.4" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ AUDIO FILES (hidden) ============ -->
+<!-- Place your audio files in the assets/audio/ folder -->
+<audio id="audio-click" preload="auto" src="assets/audio/click.mp3"></audio>
+<audio id="audio-correct" preload="auto" src="assets/audio/correct.mp3"></audio>
+<audio id="audio-wrong" preload="auto" src="assets/audio/wrong.mp3"></audio>
+<audio id="audio-chime" preload="auto" src="assets/audio/chime.mp3"></audio>
+<audio id="audio-complete" preload="auto" src="assets/audio/complete.mp3"></audio>
+<audio id="audio-timeup" preload="auto" src="assets/audio/timeup.mp3"></audio>
+<audio id="audio-bgmusic" preload="auto" src="assets/audio/background-music.mp3" loop></audio>
+
+<!-- Floating background decorations -->
+<div class="bg-decorations" id="bgDecorations" aria-hidden="true"></div>
+
+<!-- Global sound / music control -->
+<div class="global-audio-controls">
+  <button id="muteBtn" class="icon-btn" title="Mute / unmute music" aria-label="Mute music">
+    <svg class="icon"><use href="#icon-volume"/></svg>
+  </button>
+  <input id="volumeSlider" type="range" min="0" max="100" value="40" title="Music volume">
+</div>
+
+<main id="app">
+
+  <!-- ============ SCREEN 1 : MAIN MENU ============ -->
+  <section class="screen active" id="screen-menu" data-screen="menu">
+    <div class="menu-card">
+      <h1 class="app-title">Math For Kids</h1>
+      <p class="app-subtitle">Let's Learn Math While Having Fun!</p>
+
+      <div class="mascot" id="mascot" aria-hidden="true">
+       <img style="display: 200px; width: 200px;" src="assets/images/logo.png" alt="School for kids mascot">
+      </div>
+
+      <div class="menu-buttons">
+        <button class="btn btn-primary btn-lg" id="startGameBtn">
+          <svg class="icon"><use href="#icon-play"/></svg> Start Game
+        </button>
+        <button class="btn btn-ghost" id="exitBtn">
+          <svg class="icon"><use href="#icon-close"/></svg> Exit
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 2 : DIFFICULTY SELECTION ============ -->
+  <section class="screen" id="screen-difficulty" data-screen="difficulty">
+    <h2 class="screen-title">Choose Your Level</h2>
+    <p class="screen-subtitle">How much time do you want?</p>
+
+    <div class="card-grid" id="difficultyGrid">
+      <button class="choice-card" data-difficulty="easy" style="--accent:#4ADE80;">
+        <span class="choice-dot"></span>
+        <span class="choice-title">Easy</span>
+        <span class="choice-desc">5 Minutes</span>
+      </button>
+      <button class="choice-card" data-difficulty="medium" style="--accent:#FBBF24;">
+        <span class="choice-dot"></span>
+        <span class="choice-title">Medium</span>
+        <span class="choice-desc">3 Minutes</span>
+      </button>
+      <button class="choice-card" data-difficulty="hard" style="--accent:#FB7185;">
+        <span class="choice-dot"></span>
+        <span class="choice-title">Hard</span>
+        <span class="choice-desc">1 Minute</span>
+      </button>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-ghost" id="backToMenuBtn"><svg class="icon"><use href="#icon-arrow-left"/></svg> Back</button>
+      <button class="btn btn-primary" id="toOperatorBtn" disabled>Continue <svg class="icon"><use href="#icon-arrow-right"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 3 : OPERATOR SELECTION ============ -->
+  <section class="screen" id="screen-operator" data-screen="operator">
+    <h2 class="screen-title">Pick an Operation</h2>
+    <p class="screen-subtitle">What kind of math do you want to practice?</p>
+
+    <div class="card-grid card-grid-5" id="operatorGrid">
+      <button class="choice-card" data-operator="add" style="--accent:#60A5FA;">
+        <span class="choice-symbol">+</span>
+        <span class="choice-title">Addition</span>
+      </button>
+      <button class="choice-card" data-operator="subtract" style="--accent:#F472B6;">
+        <span class="choice-symbol">&minus;</span>
+        <span class="choice-title">Subtraction</span>
+      </button>
+      <button class="choice-card" data-operator="multiply" style="--accent:#A78BFA;">
+        <span class="choice-symbol">&times;</span>
+        <span class="choice-title">Multiplication</span>
+      </button>
+      <button class="choice-card" data-operator="divide" style="--accent:#34D399;">
+        <span class="choice-symbol">&divide;</span>
+        <span class="choice-title">Division</span>
+      </button>
+      <button class="choice-card" data-operator="random" style="--accent:#FB923C;">
+        <svg class="icon choice-icon"><use href="#icon-dice"/></svg>
+        <span class="choice-title">Random</span>
+      </button>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-ghost" id="backToDifficultyBtn"><svg class="icon"><use href="#icon-arrow-left"/></svg> Back</button>
+      <button class="btn btn-primary" id="toGameBtn" disabled>Start Playing <svg class="icon"><use href="#icon-arrow-right"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 4 : GAME SCREEN ============ -->
+  <section class="screen" id="screen-game" data-screen="game">
+    <div class="game-hud">
+      <div class="hud-pill">Score: <span id="hudScore">0</span></div>
+      <div class="hud-pill"><svg class="icon icon-sm"><use href="#icon-clock"/></svg> <span id="hudTimer">5:00</span></div>
+      <div class="hud-pill" id="hudDifficulty"><span class="hud-dot"></span> Easy</div>
+      <div class="hud-pill" id="hudOperator">Addition</div>
+      <div class="hud-pill"><svg class="icon icon-sm"><use href="#icon-list"/></svg> <span id="hudQuestionCount">0</span>/<span id="hudTotalQuestions">10</span></div>
+    </div>
+
+    <div class="equation-area" id="equationArea">
+      <div class="flash-card" id="cardA">?</div>
+      <div class="operator-symbol" id="operatorSymbol">+</div>
+      <div class="flash-card" id="cardB">?</div>
+      <div class="operator-symbol">=</div>
+      <div class="flash-card flash-card-answer" id="cardAnswerWrap">
+        <input type="text" inputmode="numeric" pattern="[0-9\-]*" id="answerInput" class="answer-input" placeholder="?" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="feedback-banner" id="feedbackBanner"></div>
+
+    <div class="hint-box" id="hintBox" hidden></div>
+
+    <div class="game-controls">
+      <button class="btn btn-secondary" id="generateBtn"><svg class="icon"><use href="#icon-refresh"/></svg> New Question</button>
+      <button class="btn btn-accent" id="hintBtn"><svg class="icon"><use href="#icon-bulb"/></svg> Hint</button>
+      <button class="btn btn-primary" id="checkBtn"><svg class="icon"><use href="#icon-check"/></svg> Check Answer</button>
+      <button class="btn btn-secondary" id="nextBtn" hidden><svg class="icon"><use href="#icon-skip"/></svg> Next Question</button>
+    </div>
+
+    <div class="nav-row nav-row-quit">
+      <button class="btn btn-ghost small" id="quitGameBtn"><svg class="icon"><use href="#icon-home"/></svg> Main Menu</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 5 : RESULTS ============ -->
+  <section class="screen" id="screen-results" data-screen="results">
+    <h2 class="screen-title">Great Job!</h2>
+
+    <div class="stars-row" id="starsRow">
+      <span class="star" id="star1">☆</span>
+      <span class="star" id="star2">☆</span>
+      <span class="star" id="star3">☆</span>
+    </div>
+
+    <div class="results-panel">
+      <div class="result-stat"><span class="result-label">Final Score</span><span class="result-value" id="resScore">0</span></div>
+      <div class="result-stat"><span class="result-label">Correct</span><span class="result-value" id="resCorrect">0</span></div>
+      <div class="result-stat"><span class="result-label">Wrong</span><span class="result-value" id="resWrong">0</span></div>
+      <div class="result-stat"><span class="result-label">Accuracy</span><span class="result-value" id="resAccuracy">0%</span></div>
+      <div class="result-stat"><span class="result-label">Time Taken</span><span class="result-value" id="resTime">0:00</span></div>
+    </div>
+
+    <div class="menu-buttons">
+      <button class="btn btn-primary btn-lg" id="playAgainBtn"><svg class="icon"><use href="#icon-refresh"/></svg> Play Again</button>
+      <button class="btn btn-ghost" id="toMenuFromResultsBtn"><svg class="icon"><use href="#icon-home"/></svg> Main Menu</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Confetti canvas overlay -->
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+<script src="script.js"></script>
+
+</body>
+</html>
