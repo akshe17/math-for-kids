@@ -123,8 +123,8 @@ const SoundEngine = (() => {
 function initBackgroundDecorations() {
   const container = document.getElementById("bgDecorations");
   const glyphs = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
-  const colors = ["#5AC8FA", "#FF6FA5", "#FFC93C", "#3DDC97", "#9B7EDE"];
-  const count = window.innerWidth < 640 ? 10 : 18;
+  const colors = ["#3AA6FF", "#FF4FA3", "#FFC93C", "#33D69F", "#9B7EDE"];
+  const count = window.innerWidth < 640 ? 6 : 12;
 
   for (let i = 0; i < count; i++) {
     const el = document.createElement("div");
@@ -292,6 +292,16 @@ function formatTime(totalSeconds) {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
+function updateTimerBar() {
+  const fill = document.getElementById("timerBarFill");
+  if (!fill) return;
+  const pct = GameState.timeLimit
+    ? Math.max(0, (GameState.timeRemaining / GameState.timeLimit) * 100)
+    : 0;
+  fill.style.width = `${pct}%`;
+  fill.classList.toggle("low", pct <= 20);
+}
+
 function startTimer() {
   GameState.startTime = Date.now();
   GameState.timeRemaining = GameState.timeLimit;
@@ -300,6 +310,7 @@ function startTimer() {
   document.getElementById("hudTimer").textContent = formatTime(
     GameState.timeRemaining,
   );
+  updateTimerBar();
 
   GameState.timerInterval = setInterval(() => {
     const elapsed = Math.floor((Date.now() - GameState.startTime) / 1000);
@@ -307,6 +318,7 @@ function startTimer() {
     document.getElementById("hudTimer").textContent = formatTime(
       GameState.timeRemaining,
     );
+    updateTimerBar();
 
     if (GameState.timeRemaining <= 0 && !GameState.gameOver) {
       GameState.gameOver = true;
@@ -332,13 +344,13 @@ function showTimeUpScreen() {
 
   const feedback = document.getElementById("feedbackBanner");
   feedback.innerHTML = `
-    <div style="font-size: 2rem; font-family: var(--font-display); color: #FB7185; margin: 10px 0;">
+    <div style="font-size: 2rem; font-family: var(--font-display); color: var(--pink); margin: 10px 0;">
       ⏰ TIME'S UP!
     </div>
     <div style="font-size: 1.2rem; margin: 8px 0;">
       You answered ${GameState.correctCount + GameState.wrongCount} questions
     </div>
-    <div style="font-size: 1.5rem; font-family: var(--font-heading); color: var(--sky-deep);">
+    <div style="font-size: 1.5rem; font-family: var(--font-heading); color: var(--sky-shadow);">
       Score: ${GameState.score}
     </div>
   `;

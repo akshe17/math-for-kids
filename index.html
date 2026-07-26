@@ -8,7 +8,7 @@
 <!-- Playful Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Fredoka:wght@400..700&family=Comic+Neue:wght@400;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500..800&family=Fredoka:wght@400..700&family=Luckiest+Guy&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
 </head>
@@ -64,7 +64,7 @@
       <p class="app-subtitle">Let's Learn Math While Having Fun!</p>
 
       <div class="mascot" id="mascot" aria-hidden="true">
-       <img style="display: 200px; width: 200px;" src="assets/images/logo.png" alt="School for kids mascot">
+       <img class="mascot-img" src="assets/images/logo.png" alt="">
       </div>
 
       <div class="menu-buttons">
@@ -145,7 +145,10 @@
   <section class="screen" id="screen-game" data-screen="game">
     <div class="game-hud">
       <div class="hud-pill">Score: <span id="hudScore">0</span></div>
-      <div class="hud-pill"><svg class="icon icon-sm"><use href="#icon-clock"/></svg> <span id="hudTimer">5:00</span></div>
+      <div class="hud-pill hud-pill-timer">
+        <svg class="icon icon-sm"><use href="#icon-clock"/></svg> <span id="hudTimer">5:00</span>
+        <span class="timer-bar"><span class="timer-bar-fill" id="timerBarFill"></span></span>
+      </div>
       <div class="hud-pill" id="hudDifficulty"><span class="hud-dot"></span> Easy</div>
       <div class="hud-pill" id="hudOperator">Addition</div>
       <div class="hud-pill"><svg class="icon icon-sm"><use href="#icon-list"/></svg> <span id="hudQuestionCount">0</span>/<span id="hudTotalQuestions">10</span></div>
@@ -161,7 +164,7 @@
       </div>
     </div>
 
-    <div class="feedback-banner" id="feedbackBanner"></div>
+    <div class="feedback-banner" id="feedbackBanner" aria-live="polite"></div>
 
     <div class="hint-box" id="hintBox" hidden></div>
 
