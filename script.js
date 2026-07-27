@@ -1,18 +1,9 @@
 "use strict";
 
-/* =========================================================
-   MATH FOR KIDS — APPLICATION LOGIC
-   Uses HTML5 Audio elements for sound effects
-   ========================================================= */
-
-/* ---------------------------------------------------------
-   1. SOUND ENGINE - Using HTML5 Audio elements
---------------------------------------------------------- */
 const SoundEngine = (() => {
   let muted = false;
   let volume = 0.4;
 
-  // Get audio elements
   const audioClick = document.getElementById("audio-click");
   const audioCorrect = document.getElementById("audio-correct");
   const audioWrong = document.getElementById("audio-wrong");
@@ -21,7 +12,6 @@ const SoundEngine = (() => {
   const audioTimeUp = document.getElementById("audio-timeup");
   const audioBgMusic = document.getElementById("audio-bgmusic");
 
-  // Set initial volume
   function setVolume(v) {
     volume = v;
     const vol = muted ? 0 : volume;
@@ -39,7 +29,6 @@ const SoundEngine = (() => {
     setVolume(volume);
   }
 
-  // Play sound with reset (allows rapid replay)
   function playAudio(audioElement) {
     if (muted) return;
     try {
@@ -50,7 +39,6 @@ const SoundEngine = (() => {
     }
   }
 
-  // ---- Sound effect functions ----
   function click() {
     playAudio(audioClick);
   }
@@ -75,7 +63,6 @@ const SoundEngine = (() => {
     playAudio(audioTimeUp);
   }
 
-  // ---- Background music ----
   function startMusic() {
     if (muted) return;
     try {
@@ -95,11 +82,8 @@ const SoundEngine = (() => {
     }
   }
 
-  function ensureContext() {
-    // HTML5 Audio doesn't need context
-  }
+  function ensureContext() {}
 
-  // Set initial volume
   setVolume(0.4);
 
   return {
@@ -117,13 +101,10 @@ const SoundEngine = (() => {
   };
 })();
 
-/* ---------------------------------------------------------
-   2. BACKGROUND DECORATIONS
---------------------------------------------------------- */
 function initBackgroundDecorations() {
   const container = document.getElementById("bgDecorations");
   const glyphs = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
-  const colors = ["#3AA6FF", "#FF4FA3", "#FFC93C", "#33D69F", "#9B7EDE"];
+  const colors = ["#FFD23F", "#C6F2A3", "#FFF8E7", "#E8A33D", "#7ED957"];
   const count = window.innerWidth < 640 ? 6 : 12;
 
   for (let i = 0; i < count; i++) {
@@ -142,18 +123,11 @@ function initBackgroundDecorations() {
   }
 }
 
-/* ---------------------------------------------------------
-   3. SCREEN / NAVIGATION MANAGER
---------------------------------------------------------- */
 function showScreen(name) {
   document.querySelectorAll(".screen").forEach((s) => {
     s.classList.toggle("active", s.dataset.screen === name);
   });
 }
-
-/* ---------------------------------------------------------
-   4. GAME STATE
---------------------------------------------------------- */
 const GameState = {
   difficulty: null,
   operator: null,
@@ -175,14 +149,12 @@ const GameState = {
   timeUpScreen: false,
 };
 
-// ALL difficulties use numbers 0-10
 const DIFFICULTY_RANGES = {
   easy: 10,
   medium: 10,
   hard: 10,
 };
 
-// Time limits: Easy=5min, Medium=3min, Hard=1min
 const TIME_LIMITS = {
   easy: 300,
   medium: 180,
@@ -196,9 +168,6 @@ const OPERATOR_META = {
   divide: { symbol: "÷", label: "Division" },
 };
 
-/* ---------------------------------------------------------
-   5. QUESTION GENERATOR
---------------------------------------------------------- */
 function randInt(max) {
   return Math.floor(Math.random() * (max + 1));
 }
@@ -206,6 +175,7 @@ function randInt(max) {
 function generateQuestion() {
   const max = DIFFICULTY_RANGES[GameState.difficulty];
   let operator = GameState.operator;
+
   if (operator === "random") {
     const ops = ["add", "subtract", "multiply", "divide"];
     operator = ops[randInt(ops.length - 1)];
@@ -251,12 +221,36 @@ function generateQuestion() {
   renderQuestion();
 }
 
+function renderBananaCluster(iconsId, countId, count) {
+  const iconsEl = document.getElementById(iconsId);
+  const countEl = document.getElementById(countId);
+  const total = Math.max(0, count);
+  iconsEl.innerHTML = "";
+  for (let i = 0; i < total; i++) {
+    const img = document.createElement("img");
+    img.src = "assets/images/banana.png";
+    img.alt = "";
+    img.className = "banana-icon";
+    img.onerror = function () {
+      // Image missing or path wrong on this deployment — fall back to an
+      // emoji so the counting visualization still works.
+      const fallback = document.createElement("span");
+      fallback.className = "banana-icon-fallback";
+      fallback.textContent = "🍌";
+      this.replaceWith(fallback);
+    };
+    iconsEl.appendChild(img);
+  }
+  countEl.textContent = total;
+}
+
 function renderQuestion() {
   const meta = OPERATOR_META[GameState.currentOperator];
-  document.getElementById("cardA").textContent = GameState.numA;
-  document.getElementById("cardB").textContent = GameState.numB;
   document.getElementById("operatorSymbol").textContent = meta.symbol;
   document.getElementById("hudOperator").textContent = meta.label;
+
+  renderBananaCluster("bananaIconsA", "bananaCountA", GameState.numA);
+  renderBananaCluster("bananaIconsB", "bananaCountB", GameState.numB);
 
   const answerInput = document.getElementById("answerInput");
   answerInput.value = "";
@@ -398,11 +392,11 @@ function buildHint() {
   const { currentOperator, numA, numB, correctAnswer } = GameState;
   switch (currentOperator) {
     case "add":
-      return `Count ${numA}... now count ${numB} more. That gives you ${correctAnswer}!`;
+      return `Count ${numA}... now count ${numB} more. That gives you ${correctAnswer} bananas!`;
     case "subtract":
-      return `Start at ${numA} and count back ${numB} steps. You'll land on ${correctAnswer}!`;
+      return `Start at ${numA} and count back ${numB} steps. You'll land on ${correctAnswer} bananas!`;
     case "multiply":
-      return `Think of ${numA} groups of ${numB}. Add ${numB} together ${numA} times to get ${correctAnswer}!`;
+      return `Think of ${numA} groups of ${numB}. Add ${numB} together ${numA} times to get ${correctAnswer} bananas!`;
     case "divide":
       return `How many groups of ${numB} make ${numA}? The answer is ${correctAnswer} groups!`;
     default:
@@ -570,12 +564,12 @@ window.addEventListener("resize", resizeConfettiCanvas);
 resizeConfettiCanvas();
 
 const CONFETTI_COLORS = [
-  "#FF6FA5",
-  "#FFC93C",
-  "#5AC8FA",
-  "#3DDC97",
-  "#A78BFA",
-  "#FB923C",
+  "#FFD23F",
+  "#7ED957",
+  "#FF6B4A",
+  "#E8A33D",
+  "#C6F2A3",
+  "#FFF8E7",
 ];
 
 function launchConfettiBurst(count) {
@@ -631,6 +625,19 @@ function animateConfetti() {
 document.addEventListener("DOMContentLoaded", () => {
   initBackgroundDecorations();
 
+  const attachMascotFallback = (imgId) => {
+    const img = document.getElementById(imgId);
+    if (!img) return;
+    img.addEventListener("error", function () {
+      const fallback = document.createElement("div");
+      fallback.className = "mascot-fallback";
+      fallback.textContent = "🐒";
+      this.replaceWith(fallback);
+    });
+  };
+  attachMascotFallback("mascotImg");
+  attachMascotFallback("gameMascotImg");
+
   document.querySelectorAll("button").forEach((btn) => {
     if (btn.id === "muteBtn") return;
     btn.addEventListener("click", () => SoundEngine.click());
@@ -666,7 +673,7 @@ document.addEventListener("DOMContentLoaded", () => {
     .addEventListener("click", () => showScreen("difficulty"));
   document.getElementById("exitBtn").addEventListener("click", () => {
     document.getElementById("app").innerHTML =
-      "<p style=\"font-family:'Baloo 2',cursive;font-size:1.4rem;text-align:center;\">Thanks for playing! See you next time.</p>";
+      "<p style=\"font-family:'Baloo 2',cursive;font-size:1.4rem;text-align:center;\">Thanks for playing with George! 🍌 See you next time.</p>";
   });
 
   const difficultyGrid = document.getElementById("difficultyGrid");

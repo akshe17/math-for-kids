@@ -1,39 +1,47 @@
 /* =========================================================
-   MATH FOR KIDS — STYLESHEET
-   Flat, sticker-style kid UI. No gradients, no blur shadows —
-   every shadow is a solid offset block, like a paper cutout.
-   Palette: cream paper + 5 crayon-flat accents on navy ink.
-   Type: Luckiest Guy for the one big hero moment,
-         Baloo 2 for headings, Fredoka for everything else.
+   HELP GEORGE COUNT HIS BANANAS — STYLESHEET
+   "Jungle Expedition" redesign: deep canopy backdrop,
+   warm parchment cards, wood-plank number blocks, and
+   glossy banana-slice buttons. Soft lit cards (blurred
+   shadow) vs. tactile glossy buttons (solid press shadow)
+   — two materials, one expedition kit.
+   Type: Luckiest Guy for the hero moment, Baloo 2 for
+         headings, Fredoka for everything else.
    ========================================================= */
 
 :root{
-  --bg:#FFF8EC;
-  --paper:#FFFFFF;
-  --ink:#1F2A44;
-  --ink-soft:#5C6784;
+  --canopy-dark:#123B24;
+  --canopy:#1F5C38;
+  --canopy-mid:#2E8B4F;
 
-  --pink:#FF4FA3;
-  --pink-shadow:#D42E80;
-  --sun:#FFC93C;
-  --sun-shadow:#E0A315;
-  --sky:#3AA6FF;
-  --sky-shadow:#1C79D4;
-  --mint:#33D69F;
-  --mint-shadow:#199D71;
-  --grape:#9B7EDE;
-  --grape-shadow:#7150B8;
+  --leaf:#7ED957;
+  --leaf-deep:#3FA34D;
+  --leaf-pale:#1c2118;
 
-  --radius-lg:26px;
+  --banana:#FFD23F;
+  --banana-deep:#E8A33D;
+
+  --bark:#8B5E34;
+  --bark-deep:#5E3D20;
+
+  --coral:#FF6B4A;
+  --coral-deep:#D94F30;
+
+  --sky:#3FC1FF;
+  --sky-deep:#1F9FE0;
+  --grape:#9B6BFF;
+  --grape-deep:#7B4FE0;
+
+  --cream:#FFF8E7;
+  --ink:#2B1B0F;
+  --ink-soft:#6B5A44;
+
+  --radius-lg:28px;
   --radius-md:18px;
   --radius-sm:12px;
 
-  /* solid, unblurred "sticker" shadows — never gradients */
-  --pop-sm:3px 3px 0;
-  --pop-md:5px 5px 0;
-  --pop-lg:7px 7px 0;
-
-  --border:3px;
+  --shadow-card:0 16px 0 -6px rgba(15,42,32,.18), 0 22px 34px -12px rgba(15,42,32,.45);
+  --shadow-card-sm:0 10px 22px -10px rgba(15,42,32,.4);
 
   --font-display:'Luckiest Guy', cursive;
   --font-heading:'Baloo 2', sans-serif;
@@ -48,7 +56,10 @@ body{
   min-height:100vh;
   font-family:var(--font-body);
   color:var(--ink);
-  background:var(--bg);
+  background:
+    linear-gradient(180deg, rgba(46,139,79,.35) 0%, rgba(18,59,36,.62) 100%),
+    url('assets/images/bg.jpg') center/cover no-repeat fixed;
+  background-color:var(--canopy-dark);
   overflow-x:hidden;
   position:relative;
 }
@@ -59,12 +70,12 @@ p{margin:0;}
 
 /* Consistent, visible focus ring for keyboard users — never removed */
 :focus-visible{
-  outline:3px solid var(--sky);
+  outline:3px solid var(--banana);
   outline-offset:3px;
   border-radius:8px;
 }
 
-/* ---------------- Floating background decorations ---------------- */
+/* ---------------- Floating background decorations (fireflies/leaves) ---------------- */
 .bg-decorations{
   position:fixed;
   inset:0;
@@ -76,10 +87,11 @@ p{margin:0;}
   position:absolute;
   will-change:transform;
   animation:floatUp linear infinite;
-  opacity:.16;
+  opacity:.35;
   font-family:var(--font-heading);
   font-weight:700;
   line-height:1;
+  text-shadow:0 0 10px currentColor;
 }
 @keyframes floatUp{
   0%{ transform:translateY(110vh) translateX(0) rotate(0deg); }
@@ -95,15 +107,15 @@ p{margin:0;}
   display:flex;
   align-items:center;
   gap:10px;
-  background:var(--paper);
-  border:var(--border) solid var(--ink);
+  background:var(--cream);
+  border:2px solid var(--bark-deep);
   padding:8px 14px;
   border-radius:999px;
-  box-shadow:var(--pop-sm) var(--ink);
+  box-shadow:var(--shadow-card-sm);
 }
 .global-audio-controls input[type="range"]{
   width:70px;
-  accent-color:var(--pink);
+  accent-color:var(--leaf-deep);
 }
 .icon-btn{
   border:none;
@@ -157,13 +169,37 @@ p{margin:0;}
   to{ opacity:1; transform:translateY(0); }
 }
 
+/* ---------------- Shared parchment card look + wax-seal badge ---------------- */
+.results-panel{
+  position:relative;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 30%),
+    var(--cream);
+  border:3px solid var(--bark-deep);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-card);
+}
+.results-panel::before{
+  content:"🍌";
+  position:absolute;
+  top:-16px;
+  right:-12px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, var(--banana) 0%, var(--banana-deep) 100%);
+  border:3px solid var(--bark-deep);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.3rem;
+  transform:rotate(-10deg);
+  box-shadow:var(--shadow-card-sm);
+}
+
 /* ---------------- Menu screen ---------------- */
 .menu-card{
-  background:var(--paper);
-  border:var(--border) solid var(--ink);
-  border-radius:var(--radius-lg);
-  box-shadow:var(--pop-lg) var(--ink);
-  padding:40px 32px 34px;
+  padding:20px 24px;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -171,29 +207,46 @@ p{margin:0;}
   max-width:520px;
 }
 .app-title{
-  font-family:var(--font-display);
-  font-size:clamp(2rem, 6vw, 3rem);
-  color:var(--pink);
-  -webkit-text-stroke:2px var(--ink);
+  font-family:var(--font-ui);
+  font-size:clamp(2.1rem, 6.5vw, 3.2rem);
+  color:var(--banana);
+  -webkit-text-stroke:3px var(--ink);
   paint-order:stroke fill;
   letter-spacing:1px;
+  text-shadow:0 6px 18px rgba(0,0,0,.45);
 }
 .app-subtitle{
   font-family:var(--font-ui);
-  font-size:1.1rem;
-  color:var(--ink-soft);
+  font-size:1.15rem;
+  color:var(--cream);
   margin:6px 0 16px;
-  font-weight:600;
+  font-weight:700;
+  text-shadow:0 2px 8px rgba(0,0,0,.55);
 }
 .mascot{
   animation:bob 3s ease-in-out infinite;
   margin-bottom:6px;
 }
+.mascot-badge{
+  width:168px;
+  height:168px;
+  border-radius:50%;
+  border:5px dashed var(--banana);
+  box-shadow:var(--shadow-card-sm);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+}
 .mascot-img{
-  width:160px;
-  height:160px;
+  width:100%;
+  height:100%;
   object-fit:contain;
   display:block;
+}
+.mascot-fallback{
+  font-size:4.5rem;
+  line-height:1;
 }
 @keyframes bob{
   0%,100%{ transform:translateY(0) rotate(-2deg); }
@@ -208,55 +261,68 @@ p{margin:0;}
   margin-top:16px;
 }
 
-/* ---------------- Buttons ---------------- */
+/* ---------------- Buttons (glossy banana-slice pills) ---------------- */
 .btn{
-  border:var(--border) solid var(--ink);
-  border-radius:999px;
+  border:none;
+  border-radius:50px 50px 50px 10px;
   padding:14px 28px;
   font-size:1.05rem;
   font-weight:700;
   cursor:pointer;
   color:var(--ink);
-  background:var(--paper);
+  background:var(--cream);
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:9px;
   margin:6px;
-  box-shadow:var(--pop-md) var(--ink);
+  box-shadow:0 5px 0 var(--ink-soft), 0 8px 14px -6px rgba(15,42,32,.5);
   transition:transform .1s ease, box-shadow .1s ease;
 }
 .btn[hidden]{ display:none; }
 .btn .icon{ width:19px; height:19px; }
-.btn:hover{ transform:translate(-1px,-1px); box-shadow:6px 6px 0 var(--ink); }
+.btn:hover{ transform:translateY(-2px); }
 .btn:active{
-  transform:translate(3px,3px);
-  box-shadow:0 0 0 var(--ink);
+  transform:translateY(3px);
+  box-shadow:0 1px 0 var(--ink-soft), 0 2px 6px -2px rgba(15,42,32,.4);
 }
 .btn:disabled{
   opacity:.45;
   cursor:not-allowed;
   transform:none !important;
-  box-shadow:var(--pop-md) var(--ink) !important;
 }
-.btn-primary{ background:var(--pink); color:#fff; }
-.btn-secondary{ background:var(--sky); color:#fff; }
-.btn-accent{ background:var(--sun); color:var(--ink); }
-.btn-ghost{ background:var(--paper); color:var(--ink); }
+.btn-primary{ background:var(--banana); color:var(--ink); box-shadow:0 5px 0 var(--banana-deep), 0 8px 14px -6px rgba(15,42,32,.5); }
+.btn-primary:active{ box-shadow:0 1px 0 var(--banana-deep), 0 2px 6px -2px rgba(15,42,32,.4); }
+.btn-secondary{ background:var(--leaf); color:#fff; box-shadow:0 5px 0 var(--leaf-deep), 0 8px 14px -6px rgba(15,42,32,.5); }
+.btn-secondary:active{ box-shadow:0 1px 0 var(--leaf-deep), 0 2px 6px -2px rgba(15,42,32,.4); }
+.btn-accent{ background:var(--banana); color:var(--bark-deep); box-shadow:0 5px 0 var(--bark-deep), 0 8px 14px -6px rgba(15,42,32,.5); }
+.btn-accent:active{ box-shadow:0 1px 0 var(--bark-deep), 0 2px 6px -2px rgba(15,42,32,.4); }
+.btn-ghost{ background:var(--cream); color:var(--ink); border:2px solid var(--bark-deep); box-shadow:0 5px 0 var(--ink-soft); }
+.btn-ghost:active{ box-shadow:0 1px 0 var(--ink-soft); }
 .btn-lg{ font-size:1.2rem; padding:17px 30px; }
-.btn.small{ padding:8px 16px; font-size:.85rem; box-shadow:var(--pop-sm) var(--ink); }
-.btn.small:active{ box-shadow:0 0 0 var(--ink); }
+.btn.small{ padding:8px 16px; font-size:.85rem; box-shadow:0 3px 0 var(--ink-soft); }
+.btn.small:active{ box-shadow:0 1px 0 var(--ink-soft); }
+
+/* New Question / Check Answer get their own fixed colors, independent of the shared button classes */
+#generateBtn.btn{ background:#1B3B6F; color:#fff; box-shadow:0 5px 0 #10254A, 0 8px 14px -6px rgba(15,42,32,.5); }
+#generateBtn.btn:active{ box-shadow:0 1px 0 #10254A, 0 2px 6px -2px rgba(15,42,32,.4); }
+#checkBtn.btn{ background:#1F7A3D; color:#fff; box-shadow:0 5px 0 #124D26, 0 8px 14px -6px rgba(15,42,32,.5); }
+#checkBtn.btn:active{ box-shadow:0 1px 0 #124D26, 0 2px 6px -2px rgba(15,42,32,.4); }
 
 /* ---------------- Difficulty / Operator screens ---------------- */
 .screen-title{
-  font-family:var(--font-heading);
-  font-weight:800;
-  font-size:clamp(1.6rem, 5vw, 2.3rem);
-  color:var(--ink);
+    font-family:var(--font-ui);
+  font-size:clamp(2.1rem, 6.5vw, 3.2rem);
+  color:var(--banana);
+  -webkit-text-stroke:3px var(--ink);
+  paint-order:stroke fill;
+  letter-spacing:1px;
+  text-shadow:0 6px 18px rgba(0,0,0,.45);
+  margin-bottom: 2rem;
 }
 .screen-subtitle{
   font-family:var(--font-ui);
-  color:var(--ink-soft);
+  color: white;
   margin:6px 0 26px;
 }
 
@@ -270,9 +336,9 @@ p{margin:0;}
 .card-grid-5{ grid-template-columns:repeat(5, 1fr); max-width:820px; }
 
 .choice-card{
-  --accent:#3AA6FF;
-  background:var(--paper);
-  border:var(--border) solid var(--ink);
+  --accent:#52B788;
+  background:var(--cream);
+  border:3px solid var(--bark-deep);
   border-radius:var(--radius-md);
   padding:22px 12px;
   display:flex;
@@ -280,16 +346,16 @@ p{margin:0;}
   align-items:center;
   gap:6px;
   cursor:pointer;
-  box-shadow:var(--pop-sm) var(--ink);
+  box-shadow:var(--shadow-card-sm);
   transition:transform .12s ease, box-shadow .12s ease, background-color .12s ease;
 }
-.choice-card:hover{ transform:translate(-2px,-2px); box-shadow:var(--pop-md) var(--ink); }
-.choice-card:active{ transform:translate(2px,2px); box-shadow:0 0 0 var(--ink); }
+.choice-card:hover{ transform:translateY(-3px); box-shadow:0 16px 26px -12px rgba(15,42,32,.55); }
+.choice-card:active{ transform:translateY(1px); }
 .choice-card.selected{
   background:var(--accent);
   color:#fff;
-  transform:translate(-2px,-2px);
-  box-shadow:var(--pop-md) var(--ink);
+  transform:translateY(-2px);
+  box-shadow:0 16px 26px -12px rgba(15,42,32,.55);
 }
 .choice-card.selected .choice-desc{ color:rgba(255,255,255,.85); }
 .choice-dot{
@@ -316,19 +382,20 @@ p{margin:0;}
 .choice-card.selected .choice-icon{ color:#fff; }
 .choice-title{ font-family:var(--font-heading); font-weight:700; font-size:1.05rem; }
 .choice-desc{ font-size:.85rem; color:var(--ink-soft); }
+.choice-card.selected .choice-title{ color:#fff; }
 
 .hud-dot{
   display:inline-block;
   width:10px;
   height:10px;
   border-radius:50%;
-  background:var(--mint);
+  background:var(--leaf);
   border:2px solid var(--ink);
   vertical-align:1px;
 }
-#hudDifficulty[data-level="easy"] .hud-dot{ background:var(--mint); }
-#hudDifficulty[data-level="medium"] .hud-dot{ background:var(--sun); }
-#hudDifficulty[data-level="hard"] .hud-dot{ background:var(--pink); }
+#hudDifficulty[data-level="easy"] .hud-dot{ background:var(--leaf); }
+#hudDifficulty[data-level="medium"] .hud-dot{ background:var(--banana); }
+#hudDifficulty[data-level="hard"] .hud-dot{ background:var(--coral); }
 
 .nav-row{
   display:flex;
@@ -347,14 +414,14 @@ p{margin:0;}
   margin-bottom:20px;
 }
 .hud-pill{
-  background:var(--paper);
-  border:2px solid var(--ink);
+  background:var(--cream);
+  border:2px solid var(--bark-deep);
   border-radius:999px;
   padding:8px 16px;
   font-family:var(--font-ui);
   font-weight:700;
   font-size:.9rem;
-  box-shadow:var(--pop-sm) var(--ink);
+  box-shadow:var(--shadow-card-sm);
 }
 .hud-pill-timer{
   display:flex;
@@ -365,17 +432,31 @@ p{margin:0;}
   width:56px;
   height:8px;
   border-radius:999px;
-  background:#EDE7D8;
-  border:1px solid var(--ink);
+  background:#EAE0C8;
+  border:1px solid var(--bark-deep);
   overflow:hidden;
 }
 .timer-bar-fill{
   height:100%;
   width:100%;
-  background:var(--mint);
+  background:var(--leaf);
   transition:width 1s linear, background-color .3s ease;
 }
-.timer-bar-fill.low{ background:var(--pink); }
+.timer-bar-fill.low{ background:var(--coral); }
+
+.game-mascot{
+  display:flex;
+  justify-content:center;
+  margin-bottom:6px;
+  animation:bob 3s ease-in-out infinite;
+}
+.mascot-badge-sm{
+  width:74px;
+  height:74px;
+  border-width:4px;
+  padding:8px;
+}
+.mascot-badge-sm .mascot-fallback{ font-size:2.2rem; }
 
 .equation-area{
   display:flex;
@@ -385,21 +466,22 @@ p{margin:0;}
   flex-wrap:wrap;
   margin:10px 0 18px;
 }
+
+/* ---------------- Wood-plank banana cards ---------------- */
 .flash-card{
-  width:210px;
-  height:220px;
+  width:190px;
+  height:190px;
   border-radius:var(--radius-md);
-  background:var(--paper);
-  border:var(--border) solid var(--sky);
+  background:linear-gradient(160deg, var(--bark) 0%, var(--bark-deep) 100%);
+  border:3px solid var(--bark-deep);
   display:flex;
+  flex-direction:column;
   align-items:center;
   justify-content:center;
-  font-family:var(--font-display);
-  font-size:2.5rem;
-  color:var(--sky);
-  box-shadow:var(--pop-md) var(--ink);
+  gap:10px;
+  padding:14px;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.15), inset 0 -6px 14px rgba(0,0,0,.3), var(--shadow-card-sm);
 }
-.flash-card:nth-child(3){ border-color:var(--pink); color:var(--pink); }
 .flash-card.bounce-in{ animation:bounceIn .4s ease; }
 @keyframes bounceIn{
   0%{ transform:scale(.85); opacity:0; }
@@ -408,10 +490,14 @@ p{margin:0;}
 .operator-symbol{
   font-family:var(--font-display);
   font-size:2.2rem;
-  color:var(--sun-shadow);
+  color:var(--banana);
+  text-shadow:0 2px 0 rgba(0,0,0,.3);
 }
 .flash-card-answer{
-  border-color:var(--mint);
+  background:linear-gradient(160deg, #EFE3C4 0%, var(--cream) 100%);
+  border-color:var(--leaf-deep);
+  color:var(--ink);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.5), var(--shadow-card-sm);
 }
 .flash-card-answer.shake{ animation:shake .4s; }
 @keyframes shake{
@@ -421,7 +507,7 @@ p{margin:0;}
   60%{ transform:translateX(-6px); }
   80%{ transform:translateX(6px); }
 }
-.flash-card-answer.glow{ border-color:var(--mint); background:#EAFBF4; }
+.flash-card-answer.glow{ border-color:var(--leaf); background:linear-gradient(160deg, #E4F7EC 0%, #D3F0DF 100%); }
 .answer-input{
   width:100%;
   height:100%;
@@ -429,9 +515,41 @@ p{margin:0;}
   background:transparent;
   text-align:center;
   font-family:var(--font-display);
-  font-size:2.1rem;
-  color:var(--mint-shadow);
+  font-size:2.3rem;
+  color:var(--leaf-deep);
+  text-shadow:none;
   outline:none;
+}
+
+/* ---------------- Banana counting visualization (lives inside cardA / cardB) ---------------- */
+.banana-icons{
+  display:flex;
+  flex-wrap:wrap;
+  align-content:center;
+  justify-content:center;
+  gap:4px;
+  max-width:160px;
+  min-height:24px;
+}
+.banana-icon{
+  width:26px;
+  height:26px;
+  object-fit:contain;
+  filter:drop-shadow(1px 2px 0 rgba(43,27,15,.3));
+}
+.banana-icon-fallback{
+  font-size:22px;
+  line-height:1;
+}
+.banana-count-label{
+  font-family:var(--font-heading);
+  font-weight:800;
+  font-size:1.1rem;
+  color:var(--bark-deep);
+  background:var(--banana);
+  padding:2px 14px;
+  border-radius:999px;
+  border:2px solid var(--bark-deep);
 }
 
 .feedback-banner{
@@ -440,19 +558,23 @@ p{margin:0;}
   font-weight:700;
   font-size:1.25rem;
   margin:6px 0;
+  color:var(--cream);
+  text-shadow:0 2px 0 rgba(0,0,0,.25);
 }
-.feedback-banner.correct{ color:var(--mint-shadow); }
-.feedback-banner.wrong{ color:var(--pink-shadow); }
+.feedback-banner.correct{ color:var(--leaf-pale); }
+.feedback-banner.wrong{ color:var(--coral); }
 
 .hint-box{
-  background:#FFF3D2;
-  border:2px dashed var(--sun-shadow);
+  background:linear-gradient(160deg, #FFF1C7 0%, #FFE49B 100%);
+  border:2px dashed var(--banana-deep);
   border-radius:var(--radius-sm);
   padding:14px 18px;
   max-width:480px;
   font-family:var(--font-ui);
+  color:var(--ink);
   margin-bottom:14px;
   text-align:left;
+  box-shadow:var(--shadow-card-sm);
 }
 
 .game-controls{
@@ -471,11 +593,13 @@ p{margin:0;}
   margin:6px 0 18px;
 }
 .star{
-  color:#DCD5C2;
-  transition:transform .3s ease, color .3s ease;
+  color:rgba(255,248,231,.35);
+  transition:transform .3s ease, color .3s ease, filter .3s ease;
+  filter:grayscale(1);
 }
 .star.earned{
-  color:var(--sun);
+  color:var(--banana);
+  filter:grayscale(0);
   animation:starPop .4s ease;
 }
 @keyframes starPop{
@@ -485,14 +609,10 @@ p{margin:0;}
 }
 
 .results-panel{
-  background:var(--paper);
-  border:var(--border) solid var(--ink);
-  border-radius:var(--radius-md);
   padding:20px 26px;
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:14px 30px;
-  box-shadow:var(--pop-md) var(--ink);
   margin-bottom:26px;
   min-width:280px;
 }
@@ -526,13 +646,18 @@ p{margin:0;}
 }
 
 @media (max-width:640px){
+  body{ background-attachment:scroll; }
   .card-grid{ grid-template-columns:repeat(2, 1fr); }
   .card-grid-5{ grid-template-columns:repeat(2, 1fr); }
-  .flash-card{ width:84px; height:100px; font-size:1.7rem; }
+  .flash-card{ width:118px; height:130px; }
+  .banana-icons{ max-width:96px; }
+  .banana-icon{ width:18px; height:18px; }
+  .banana-count-label{ font-size:.85rem; padding:1px 10px; }
   .operator-symbol{ font-size:1.7rem; }
   .answer-input{ font-size:1.6rem; }
   .menu-card{ padding:28px 20px 26px; }
   .results-panel{ grid-template-columns:1fr; }
+  .mascot-badge{ width:132px; height:132px; }
 }
 
 @media (max-width:380px){

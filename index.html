@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<title>Math For Kids — Learn & Play!</title>
+<title>Math for Kids</title>
 
 <!-- Playful Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,11 +60,13 @@
   <!-- ============ SCREEN 1 : MAIN MENU ============ -->
   <section class="screen active" id="screen-menu" data-screen="menu">
     <div class="menu-card">
-      <h1 class="app-title">Math For Kids</h1>
-      <p class="app-subtitle">Let's Learn Math While Having Fun!</p>
+      <h1 class="app-title">Help George Count His Bananas!</h1>
+      
 
       <div class="mascot" id="mascot" aria-hidden="true">
-       <img class="mascot-img" src="assets/images/logo.png" alt="">
+        <div class="mascot-badge">
+          <img class="mascot-img" id="mascotImg" src="assets/images/logo.png" alt="">
+        </div>
       </div>
 
       <div class="menu-buttons">
@@ -81,20 +83,19 @@
   <!-- ============ SCREEN 2 : DIFFICULTY SELECTION ============ -->
   <section class="screen" id="screen-difficulty" data-screen="difficulty">
     <h2 class="screen-title">Choose Your Level</h2>
-    <p class="screen-subtitle">How much time do you want?</p>
 
     <div class="card-grid" id="difficultyGrid">
-      <button class="choice-card" data-difficulty="easy" style="--accent:#4ADE80;">
+      <button class="choice-card" data-difficulty="easy" style="--accent:#7ED957;">
         <span class="choice-dot"></span>
         <span class="choice-title">Easy</span>
         <span class="choice-desc">5 Minutes</span>
       </button>
-      <button class="choice-card" data-difficulty="medium" style="--accent:#FBBF24;">
+      <button class="choice-card" data-difficulty="medium" style="--accent:#FFC93C;">
         <span class="choice-dot"></span>
         <span class="choice-title">Medium</span>
         <span class="choice-desc">3 Minutes</span>
       </button>
-      <button class="choice-card" data-difficulty="hard" style="--accent:#FB7185;">
+      <button class="choice-card" data-difficulty="hard" style="--accent:#FF6B4A;">
         <span class="choice-dot"></span>
         <span class="choice-title">Hard</span>
         <span class="choice-desc">1 Minute</span>
@@ -110,26 +111,25 @@
   <!-- ============ SCREEN 3 : OPERATOR SELECTION ============ -->
   <section class="screen" id="screen-operator" data-screen="operator">
     <h2 class="screen-title">Pick an Operation</h2>
-    <p class="screen-subtitle">What kind of math do you want to practice?</p>
 
     <div class="card-grid card-grid-5" id="operatorGrid">
-      <button class="choice-card" data-operator="add" style="--accent:#60A5FA;">
+      <button class="choice-card" data-operator="add" style="--accent:#7ED957;">
         <span class="choice-symbol">+</span>
         <span class="choice-title">Addition</span>
       </button>
-      <button class="choice-card" data-operator="subtract" style="--accent:#F472B6;">
+      <button class="choice-card" data-operator="subtract" style="--accent:#FF6B4A;">
         <span class="choice-symbol">&minus;</span>
         <span class="choice-title">Subtraction</span>
       </button>
-      <button class="choice-card" data-operator="multiply" style="--accent:#A78BFA;">
+      <button class="choice-card" data-operator="multiply" style="--accent:#9B6BFF;">
         <span class="choice-symbol">&times;</span>
         <span class="choice-title">Multiplication</span>
       </button>
-      <button class="choice-card" data-operator="divide" style="--accent:#34D399;">
+      <button class="choice-card" data-operator="divide" style="--accent:#3FC1FF;">
         <span class="choice-symbol">&divide;</span>
         <span class="choice-title">Division</span>
       </button>
-      <button class="choice-card" data-operator="random" style="--accent:#FB923C;">
+      <button class="choice-card" data-operator="random" style="--accent:#FFC93C;">
         <svg class="icon choice-icon"><use href="#icon-dice"/></svg>
         <span class="choice-title">Random</span>
       </button>
@@ -154,10 +154,22 @@
       <div class="hud-pill"><svg class="icon icon-sm"><use href="#icon-list"/></svg> <span id="hudQuestionCount">0</span>/<span id="hudTotalQuestions">10</span></div>
     </div>
 
+    <div class="game-mascot" aria-hidden="true">
+      <div class="mascot-badge mascot-badge-sm">
+        <img class="mascot-img" id="gameMascotImg" src="assets/images/logo.png" alt="">
+      </div>
+    </div>
+
     <div class="equation-area" id="equationArea">
-      <div class="flash-card" id="cardA">?</div>
+      <div class="flash-card" id="cardA">
+        <div class="banana-icons" id="bananaIconsA"></div>
+        <span class="banana-count-label" id="bananaCountA">0</span>
+      </div>
       <div class="operator-symbol" id="operatorSymbol">+</div>
-      <div class="flash-card" id="cardB">?</div>
+      <div class="flash-card" id="cardB">
+        <div class="banana-icons" id="bananaIconsB"></div>
+        <span class="banana-count-label" id="bananaCountB">0</span>
+      </div>
       <div class="operator-symbol">=</div>
       <div class="flash-card flash-card-answer" id="cardAnswerWrap">
         <input type="text" inputmode="numeric" pattern="[0-9\-]*" id="answerInput" class="answer-input" placeholder="?" autocomplete="off">
